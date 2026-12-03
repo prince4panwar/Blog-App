@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import styles from "./page.module.css";
 import Button from "../../../components/Button/Button";
 import Image from "next/image";
@@ -30,18 +30,10 @@ const CategoryContent = async ({ params }) => {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.catTitle}>{category}</h1>
+      <h2 className={styles.catTitle}>{category}</h2>
 
       {data.map((item) => (
         <div className={styles.item} key={item.id}>
-          <div className={styles.content}>
-            <h1 className={styles.title}>{item.title}</h1>
-
-            <p className={styles.desc}>{item.desc}</p>
-
-            <Button text="See More" url="#" />
-          </div>
-
           <div className={styles.imgContainer}>
             <Image
               className={styles.img}
@@ -51,6 +43,15 @@ const CategoryContent = async ({ params }) => {
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
+
+          <div className={styles.content}>
+            <span className={styles.itemMeta}>
+              Project {String(item.id).padStart(2, "0")}
+            </span>
+            <h3 className={styles.title}>{item.title}</h3>
+            <p className={styles.desc}>{item.desc}</p>
+            <Button text="See More" url="#" />
+          </div>
         </div>
       ))}
     </div>
@@ -59,11 +60,9 @@ const CategoryContent = async ({ params }) => {
 
 // Main category page
 const Category = ({ params }) => {
-  return (
-    <Suspense fallback={<div>Loading category...</div>}>
-      <CategoryContent params={params} />
-    </Suspense>
-  );
+  // `params` is a promise in this Next.js version, so the content component
+  // resolves it while Suspense handles the pending state.
+  return <CategoryContent params={params} />;
 };
 
 export default Category;

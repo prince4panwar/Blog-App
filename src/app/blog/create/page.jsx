@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ImageIcon, Loader2, Lock } from "lucide-react";
 
 const CreateBlog = () => {
   const { data: session, status } = useSession();
@@ -27,22 +28,34 @@ const CreateBlog = () => {
 
   if (status === "loading") {
     return (
-      <div className={styles.loadingContainer}>
-        <p>Loading...</p>
+      <div className={`${styles.statePage} container`}>
+        <div className={styles.stateCard}>
+          <div className={`skeleton ${styles.stateBar}`} />
+          <div className={`skeleton ${styles.stateTitle}`} />
+          <div className={`skeleton ${styles.stateLine}`} />
+          <div className={`skeleton ${styles.stateButton}`} />
+        </div>
       </div>
     );
   }
 
   if (status === "unauthenticated") {
     return (
-      <div className={styles.unauthContainer}>
-        <h1 className={styles.unauthTitle}>Create a Blog</h1>
-        <p className={styles.unauthDesc}>
-          You must be signed in to create and publish a blog post.
-        </p>
-        <Link href="/dashboard/login" className={styles.loginBtn}>
-          Sign In to Continue
-        </Link>
+      <div className={`${styles.statePage} container`}>
+        <div className={styles.stateCard}>
+          <span className={styles.stateIcon} aria-hidden="true">
+            <Lock size={20} strokeWidth={1.7} />
+          </span>
+          <h1 className={styles.stateTitle}>Sign in to start writing</h1>
+          <p className={styles.stateDesc}>
+            You need an account to create and publish a story. It only takes a
+            minute.
+          </p>
+          <Link href="/dashboard/login" className="btn btnPrimary">
+            Sign in to continue
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     );
   }
@@ -82,22 +95,39 @@ const CreateBlog = () => {
   };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <h1 className={styles.heading}>Create New Blog</h1>
+    <div className={`${styles.page} container`}>
+      <div className={styles.topbar}>
         <Link href="/blog" className={styles.backLink}>
-          ← Back to Blogs
+          <ArrowLeft size={14} aria-hidden="true" />
+          Back to stories
         </Link>
+        <span className={styles.draft}>Draft</span>
       </div>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
-        {error && <p className={styles.errorMessage}>{error}</p>}
+      <header className={styles.header}>
+        <span className="eyebrow">The writing desk</span>
+        <h1 className={styles.heading}>Compose a new story</h1>
+        <p className={styles.subheading}>
+          Give it a title, a short summary and a cover image. You can publish
+          straight away — it appears in the archive immediately.
+        </p>
+      </header>
 
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>Title</label>
+      <form className={styles.form} onSubmit={handleSubmit}>
+        {error ? (
+          <p className={styles.errorMessage} role="alert">
+            {error}
+          </p>
+        ) : null}
+
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="post-title">
+            Title
+          </label>
           <input
+            id="post-title"
             type="text"
-            placeholder="Blog Title"
+            placeholder="A headline worth stopping for"
             className={styles.input}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -105,11 +135,14 @@ const CreateBlog = () => {
           />
         </div>
 
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>Short Description</label>
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="post-desc">
+            Short description
+          </label>
           <input
+            id="post-desc"
             type="text"
-            placeholder="Brief summary shown on blog cards"
+            placeholder="One sentence that appears on the story cards"
             className={styles.input}
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
@@ -117,24 +150,30 @@ const CreateBlog = () => {
           />
         </div>
 
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>Cover Image URL</label>
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="post-img">
+            Cover image URL
+          </label>
           <input
+            id="post-img"
             type="text"
-            placeholder="https://images.pexels.com/... or https://images.unsplash.com/..."
+            placeholder="https://images.pexels.com/… or https://images.unsplash.com/…"
             className={styles.input}
             value={img}
             onChange={(e) => setImg(e.target.value)}
             required
           />
-          {isValidImageUrl(img) && (
+          {isValidImageUrl(img) ? (
             <div className={styles.previewContainer}>
-              <span className={styles.previewLabel}>Cover Preview:</span>
+              <span className={styles.previewLabel}>
+                <ImageIcon size={13} aria-hidden="true" />
+                Cover preview
+              </span>
               <div className={styles.previewImageWrapper}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={img}
-                  alt="Preview"
+                  alt="Cover preview"
                   className={styles.previewImage}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
@@ -145,24 +184,45 @@ const CreateBlog = () => {
                 />
               </div>
             </div>
-          )}
+          ) : null}
         </div>
 
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>Content</label>
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="post-content">
+            Story
+          </label>
           <textarea
-            placeholder="Write your article here..."
+            id="post-content"
+            placeholder="Write your article here. Separate paragraphs with a blank line."
             className={styles.textArea}
-            rows={10}
+            rows={14}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             required
-          ></textarea>
+          />
+          <span className={styles.hint}>
+            {content.trim() ? content.trim().split(/\s+/).length : 0} words
+          </span>
         </div>
 
-        <button type="submit" className={styles.button} disabled={loading}>
-          {loading ? "Publishing..." : "Publish Blog"}
-        </button>
+        <div className={styles.actions}>
+          <button type="submit" className={`btn btnPrimary ${styles.publish}`} disabled={loading}>
+            {loading ? (
+              <>
+                <Loader2 size={16} className={styles.spinner} aria-hidden="true" />
+                Publishing…
+              </>
+            ) : (
+              <>
+                Publish story
+                <ArrowRight size={16} aria-hidden="true" />
+              </>
+            )}
+          </button>
+          <Link href="/blog" className="btn btnGhost">
+            Cancel
+          </Link>
+        </div>
       </form>
     </div>
   );

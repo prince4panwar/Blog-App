@@ -1,7 +1,108 @@
-* {
+/* ==========================================================================
+   Writely — design tokens
+
+   Both palettes are selected with CSS `light-dark()`, driven by `color-scheme`.
+   That means the very first paint already matches the system theme (no inline
+   script, no flash) and an explicit choice is applied with
+   <html data-theme="dark|light">.
+   ========================================================================== */
+
+:root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype",
+    Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Roboto Mono", Menlo, monospace;
+
+  color-scheme: light dark;
+
+  /* Warm paper in light mode, deep ink in dark mode. */
+  --bg: light-dark(#f8f5ef, #0a0a0b);
+  --bg-elev: light-dark(#ffffff, #121214);
+  --bg-muted: light-dark(#f1ece1, #17171a);
+  --bg-sunken: light-dark(#efe9dd, #070708);
+  --card: light-dark(#ffffff, #111113);
+  --card-hover: light-dark(#fffdfa, #17171a);
+
+  --text: light-dark(#16130f, #f2efe8);
+  --text-2: light-dark(#4f4a41, #bcb6ab);
+  --text-3: light-dark(#857d70, #8d8779);
+  --text-inverse: light-dark(#faf8f3, #0a0a0b);
+
+  --line: light-dark(rgba(22, 19, 15, 0.1), rgba(242, 239, 232, 0.1));
+  --line-strong: light-dark(rgba(22, 19, 15, 0.2), rgba(242, 239, 232, 0.22));
+
+  --accent: light-dark(#1c6b57, #74d6b7);
+  --accent-hover: light-dark(#16594a, #8fe3c8);
+  --accent-soft: light-dark(
+    rgba(28, 107, 87, 0.1),
+    rgba(116, 214, 183, 0.12)
+  );
+  --accent-contrast: light-dark(#ffffff, #06201a);
+  --accent-2: light-dark(#c0653c, #e79b6d);
+  --accent-2-soft: light-dark(
+    rgba(192, 101, 60, 0.12),
+    rgba(231, 155, 109, 0.14)
+  );
+
+  --glow-1: light-dark(rgba(28, 107, 87, 0.16), rgba(116, 214, 183, 0.14));
+  --glow-2: light-dark(rgba(192, 101, 60, 0.14), rgba(231, 155, 109, 0.1));
+  --glow-3: light-dark(rgba(74, 106, 168, 0.1), rgba(110, 140, 214, 0.12));
+
+  --shadow-sm: 0 1px 2px light-dark(rgba(24, 20, 12, 0.05), rgba(0, 0, 0, 0.5)),
+    0 2px 8px light-dark(rgba(24, 20, 12, 0.04), rgba(0, 0, 0, 0.3));
+  --shadow-md: 0 8px 24px -12px
+      light-dark(rgba(24, 20, 12, 0.18), rgba(0, 0, 0, 0.7)),
+    0 2px 6px light-dark(rgba(24, 20, 12, 0.04), rgba(0, 0, 0, 0.4));
+  --shadow-lg: 0 30px 60px -32px
+      light-dark(rgba(24, 20, 12, 0.28), rgba(0, 0, 0, 0.9)),
+    0 6px 18px -12px light-dark(rgba(24, 20, 12, 0.14), rgba(0, 0, 0, 0.6));
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-full: 999px;
+
+  --gutter: clamp(20px, 5vw, 44px);
+  --shell: 1240px;
+  --section: clamp(64px, 8vw, 118px);
+
+  /* Expo deceleration and a gentle soft curve — the same feel as the JS
+     motion tokens, so CSS hovers and animated elements move alike. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --nav-h: 76px;
+}
+
+/* An explicit choice wins over the system preference. */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
 }
 
 html,
@@ -10,31 +111,350 @@ body {
   overflow-x: hidden;
 }
 
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s var(--ease-soft),
+    color 0.5s var(--ease-soft);
+}
+
+/* A very subtle ambient wash, drawn with gradients only. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background-image: radial-gradient(
+      circle at 12% 8%,
+      var(--glow-1) 0%,
+      transparent 42%
+    ),
+    radial-gradient(circle at 88% 0%, var(--glow-2) 0%, transparent 38%);
+  transition: opacity 0.6s var(--ease-soft);
+}
+
 a {
+  color: inherit;
   text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Interactive baseline: every link and button eases its state changes, even
+   where a component declares no transition of its own. Component rules that
+   define their own `transition` are more specific, so they still win. */
+a,
+button {
+  transition: color 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft),
+    box-shadow 0.4s var(--ease-out), opacity 0.3s var(--ease-soft),
+    transform 0.4s var(--ease-out);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
   color: inherit;
 }
 
-.theme{
-  transition: 1s all ease;
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-.light {
-  background-color: white;
-  color: #111;
+ul,
+ol {
+  list-style: none;
 }
 
-.dark {
-  background-color: #111;
-  color: #bbb;
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: var(--r-full);
+  border: 3px solid var(--bg);
+}
+
+/* ==========================================================================
+   Layout shell
+   ========================================================================== */
+
+.site {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.siteMain {
+  flex: 1;
+  padding-top: var(--nav-h);
 }
 
 .container {
-  max-width: 1366px;
-  min-height: 100vh;
+  width: 100%;
+  max-width: var(--shell);
   margin: 0 auto;
-  padding: 0 60px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 0 var(--gutter);
+}
+
+.containerNarrow {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skipLink {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+/* ==========================================================================
+   Buttons (shared, so every page speaks the same language)
+   ========================================================================== */
+
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-line: var(--line-strong);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--btn-line);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease-out),
+    background-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft), box-shadow 0.35s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btnPrimary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--accent-contrast);
+  --btn-line: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.btnPrimary:hover {
+  --btn-bg: var(--accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btnOutline {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-line: var(--line-strong);
+}
+
+.btnOutline:hover {
+  --btn-bg: var(--bg-muted);
+  --btn-line: var(--text);
+}
+
+.btnGhost {
+  --btn-bg: var(--bg-muted);
+  --btn-fg: var(--text);
+  --btn-line: transparent;
+}
+
+.btnGhost:hover {
+  --btn-bg: var(--bg-sunken);
+}
+
+.btnSm {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.82rem;
+}
+
+.btnLg {
+  padding: 1rem 1.9rem;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Skeleton loaders
+   ========================================================================== */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-muted);
+  border-radius: var(--r-sm);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    light-dark(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06)),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   Motion preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 66px;
+  }
 }

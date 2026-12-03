@@ -1,26 +1,336 @@
-.container {
-  height: 100px;
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  transition: background-color 0.45s var(--ease-soft),
+    border-color 0.45s var(--ease-soft), backdrop-filter 0.45s var(--ease-soft);
+  border-bottom: 1px solid transparent;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-soft);
+  pointer-events: none;
+}
+
+.scrolled {
+  border-bottom-color: var(--line);
+}
+
+.scrolled::before {
+  opacity: 0.82;
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
 
 .logo {
-  font-weight: bold;
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: baseline;
+  transition: opacity 0.25s var(--ease-soft);
+}
+
+.logo:hover {
+  opacity: 0.72;
+}
+
+.logoDot {
+  color: var(--accent);
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 4px;
+  margin-inline: auto;
 }
 
-.logout {
-  padding: 7px 15px;
-  border: none;
-  background-color: #53c28b;
-  color: white;
-  cursor: pointer;
-  border-radius: 3px;
+.linkItem {
+  position: relative;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color 0.25s var(--ease-soft);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.linkActive {
+  color: var(--text);
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-full);
+  background: var(--bg-muted);
+  z-index: -1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  color: var(--text-2);
+  transition: background-color 0.25s var(--ease-soft),
+    color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+}
+
+.iconButton:hover {
+  background: var(--bg-muted);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.signIn {
+  margin-left: 2px;
+}
+
+.write {
+  gap: 7px;
+}
+
+/* Profile menu ------------------------------------------------------------ */
+
+.profile {
+  position: relative;
+}
+
+.profileButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  transition: border-color 0.25s var(--ease-soft),
+    background-color 0.25s var(--ease-soft);
+}
+
+.profileButton:hover {
+  border-color: var(--line-strong);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.profileName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  color: var(--text-3);
+  transition: transform 0.25s var(--ease-soft);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 224px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-lg);
+  transform-origin: top right;
+}
+
+.menuHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+
+.menuName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.menuEmail {
+  font-size: 0.76rem;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--r-xs);
+  font-size: 0.86rem;
+  color: var(--text-2);
+  text-align: left;
+  transition: background-color 0.2s var(--ease-soft),
+    color 0.2s var(--ease-soft);
+}
+
+.menuItem:hover {
+  background: var(--bg-muted);
+  color: var(--text);
+}
+
+.menuDanger {
+  color: var(--accent-2);
+}
+
+.menuDanger:hover {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+
+/* Mobile ------------------------------------------------------------------ */
+
+.menuToggle {
+  display: none;
+}
+
+.mobilePanel {
+  position: absolute;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  padding: 18px var(--gutter) 34px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.mobileLink {
+  display: block;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+  transition: color 0.2s var(--ease-soft), padding-left 0.3s var(--ease-out);
+}
+
+.mobileLink:hover,
+.mobileLinkActive {
+  color: var(--text);
+  padding-left: 8px;
+}
+
+.mobileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.mobileSignOut {
+  color: var(--accent-2);
+}
+
+@media (max-width: 1080px) {
+  .links {
+    display: none;
+  }
+
+  .menuToggle {
+    display: grid;
+  }
+
+  .inner {
+    gap: 8px;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .profileName,
+  .write {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .signIn {
+    display: none;
+  }
+
+  .actions {
+    gap: 6px;
+  }
 }

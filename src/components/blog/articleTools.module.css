@@ -1,0 +1,75 @@
+.progressTrack {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 130;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progressBar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.shareLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-right: 4px;
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--bg-elev);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: color 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft), transform 0.3s var(--ease-out),
+    background-color 0.25s var(--ease-soft);
+}
+
+.shareButton:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.shareIcon {
+  padding: 0;
+  width: 32px;
+  min-width: 32px;
+}
+
+@media (max-width: 640px) {
+  .share {
+    margin-left: 0;
+  }
+
+  .shareLabel {
+    display: none;
+  }
+}

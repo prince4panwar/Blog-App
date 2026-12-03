@@ -1,11 +1,12 @@
 import React from "react";
-import styles from "./button.module.css";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 const Button = ({ text, url }) => {
   return (
-    <Link href={url}>
-      <button className={styles.container}>{text}</button>
+    <Link href={url || "#"} className="btn btnPrimary">
+      {text}
+      <ArrowRight size={16} aria-hidden="true" />
     </Link>
   );
 };

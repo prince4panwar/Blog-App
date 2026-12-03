@@ -1,0 +1,23 @@
+.button {
+  position: fixed;
+  left: clamp(16px, 3vw, 30px);
+  bottom: clamp(16px, 3vw, 30px);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text-2);
+  box-shadow: var(--shadow-md);
+  transition: color 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft), transform 0.3s var(--ease-out);
+}
+
+.button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}

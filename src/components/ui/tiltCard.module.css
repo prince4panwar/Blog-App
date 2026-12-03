@@ -1,0 +1,10 @@
+.tilt {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+@media (hover: none) {
+  .tilt {
+    transform: none !important;
+  }
+}

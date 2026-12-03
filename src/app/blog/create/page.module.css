@@ -1,92 +1,159 @@
-.container {
-  max-width: 800px;
+.page {
+  max-width: 860px;
   margin: 0 auto;
-  padding: 20px 0 60px 0;
+  padding-block: clamp(18px, 3vw, 32px) var(--section);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: clamp(20px, 3vw, 30px);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-3);
+  transition: color 0.25s var(--ease-soft);
+}
+
+/* The arrow slides instead of the gap animating, so hovering never reflows. */
+.backLink svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+.backLink:hover svg {
+  transform: translateX(-3px);
+}
+
+.draft {
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
 .header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(24px, 4vw, 40px);
 }
 
 .heading {
-  font-size: 32px;
-  font-weight: bold;
-}
-
-.backLink {
-  color: #53c28b;
-  text-decoration: none;
-  font-size: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 500;
-  transition: opacity 0.2s;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  color: var(--text);
 }
 
-.backLink:hover {
-  text-decoration: underline;
+.subheading {
+  max-width: 58ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-2);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 
-.inputGroup {
+.field {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .label {
-  font-size: 16px;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #ccc;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
 .input,
 .textArea {
-  padding: 14px 16px;
-  background-color: transparent;
-  border: 2px solid #444;
-  border-radius: 6px;
-  color: #eee;
-  font-size: 16px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.25s var(--ease-soft),
+    box-shadow 0.25s var(--ease-soft), background-color 0.25s var(--ease-soft);
+}
+
+.input::placeholder,
+.textArea::placeholder {
+  color: var(--text-3);
 }
 
 .input:focus,
 .textArea:focus {
-  border-color: #53c28b;
+  border-color: var(--accent);
+  background: var(--bg-elev);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .textArea {
   resize: vertical;
-  line-height: 1.6;
+  min-height: 240px;
+  line-height: 1.7;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-3);
 }
 
 .previewContainer {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .previewLabel {
-  font-size: 14px;
-  color: #888;
-  display: block;
-  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
 }
 
 .previewImageWrapper {
   width: 100%;
-  max-width: 400px;
-  height: 220px;
-  border-radius: 8px;
+  max-width: 420px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
   overflow: hidden;
-  border: 1px solid #444;
-  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--line);
+  background: var(--bg-muted);
 }
 
 .previewImage {
@@ -95,67 +162,98 @@
   object-fit: cover;
 }
 
-.button {
-  padding: 16px;
-  background-color: #53c28b;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  margin-top: 10px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
 }
 
-.button:hover {
-  opacity: 0.9;
+.publish {
+  flex: 1 1 220px;
 }
 
-.button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .errorMessage {
-  color: #ff5555;
-  background-color: rgba(255, 85, 85, 0.1);
-  padding: 12px;
-  border-radius: 6px;
-  border: 1px solid #ff5555;
+  padding: 13px 15px;
+  border: 1px solid var(--accent-2);
+  border-radius: var(--r-sm);
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+  font-size: 0.88rem;
 }
 
-.loadingContainer,
-.unauthContainer {
+.statePage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding-block: 60px;
+}
+
+.stateCard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  min-height: 400px;
-  gap: 16px;
+  gap: 14px;
+  max-width: 520px;
+  width: 100%;
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 
-.unauthTitle {
-  font-size: 28px;
-  font-weight: bold;
+.stateIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-.unauthDesc {
-  color: #999;
-  font-size: 16px;
+.stateTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
 
-.loginBtn {
-  padding: 12px 24px;
-  background-color: #53c28b;
-  color: white;
-  border-radius: 6px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.2s;
+.stateDesc {
+  max-width: 42ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-2);
+  margin-bottom: 6px;
 }
 
-.loginBtn:hover {
-  opacity: 0.9;
+.stateBar {
+  width: 90px;
+  height: 11px;
+}
+
+.stateLine {
+  width: 100%;
+  height: 12px;
+}
+
+.stateButton {
+  width: 160px;
+  height: 42px;
+  border-radius: var(--r-full);
 }
